@@ -4,9 +4,9 @@ const { rateLimit } = require("express-rate-limit");
 const cors = require("cors");
 require("dotenv").config();
 
-const commodityRoutes = require("./routes/commodityRoutes");
-const categoryRoutes = require("./routes/categoryRoutes");
-const { authenticate, requireOwner } = require("./middleware/auth");
+const commodityRoutes = require("./routes/commodityRoutes.ts");
+const categoryRoutes = require("./routes/categoryRoutes.ts");
+const { authenticate, requireOwner } = require("./middleware/auth.ts");
 
 // JWT_SECRET wajib ada (harus sama dengan yang dipakai ms_01_auth)
 if (!process.env.JWT_SECRET) {

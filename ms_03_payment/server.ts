@@ -4,10 +4,10 @@ const cors = require("cors");
 require("dotenv").config();
 
 // Routes Payment
-const paymentRoutes = require("./routes/paymentRoutes");
+const paymentRoutes = require("./routes/paymentRoutes.ts");
 
 // Routes Sales
-const saleRoutes = require("./routes/saleRoutes");
+const saleRoutes = require("./routes/saleRoutes.ts");
 
 const app = express();
 

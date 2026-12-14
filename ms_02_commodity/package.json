@@ -6,7 +6,6 @@
   "scripts": {
     "start": "tsx server.ts",
     "dev": "tsx watch server.ts",
-    "build": "tsc --project tsconfig.json",
     "typecheck": "tsc --noEmit --project tsconfig.json"
   },
   "keywords": [],

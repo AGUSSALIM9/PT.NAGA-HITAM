@@ -1,19 +1,26 @@
 
-const commodityService = require("../services/commodityService");
-const messages = require("../utils/messages");
-const validators = require("../utils/validators");
+const commodityService = require("../services/commodityService.ts");
+const messages = require("../utils/messages.ts");
+const validators = require("../utils/validators.ts");
 
-// Menampilkan semua barang
+// Menampilkan semua barang dengan pagination.
+// page = halaman yang diminta, limit = jumlah barang per halaman.
 async function getAll(req, res) {
     try {
-        const data = await commodityService.getAllCommodities({
+        const page = Number(req.query.page || 1);
+        const limit = Number(req.query.limit || 10);
+
+        const result = await commodityService.getAllCommodities({
             q: req.query.q,
-            category_id: req.query.category_id
+            category_id: req.query.category_id,
+            page,
+            limit
         });
 
         return res.status(200).json({
             message: "Data barang berhasil diambil.",
-            data
+            data: result.data,
+            pagination: result.pagination
         });
 
     } catch (error) {
