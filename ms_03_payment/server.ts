@@ -3,6 +3,8 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
+// Entry point TypeScript: route payment dan sales dimuat dari file .ts.
+// npm start menjalankan file ini melalui tsx, bukan file server.js lama.
 // Routes Payment
 const paymentRoutes = require("./routes/paymentRoutes.ts");
 

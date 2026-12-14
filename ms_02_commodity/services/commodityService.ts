@@ -4,7 +4,7 @@ const db = require("../config/database.ts");
 // ==========================================
 // MENGAMBIL SEMUA BARANG AKTIF
 // ==========================================
-// Mengambil barang sesuai pencarian dan membagi hasil menjadi beberapa halaman.
+// Service pagination: menghitung posisi awal data dan mengambil hanya satu halaman.
 async function getAllCommodities(
     filters: {
         q?: string;
@@ -20,10 +20,10 @@ async function getAllCommodities(
         limit = 10
     } = filters;
 
-    // Offset menentukan dari baris ke berapa data mulai diambil.
+    // Offset menentukan baris awal. Contoh: page 2 dan limit 10 mulai dari baris 11.
     const offset = (page - 1) * limit;
 
-    // Query pertama menghitung seluruh data agar frontend tahu jumlah halaman.
+    // Query pertama menghitung seluruh barang agar frontend tahu jumlah halaman.
     const countResult = await db.query(`
         SELECT COUNT(*)::int AS total
         FROM commodities c
@@ -45,7 +45,7 @@ async function getAllCommodities(
         category_id || null
     ]);
 
-    // Query kedua mengambil hanya data pada halaman yang diminta.
+    // Query kedua memakai LIMIT dan OFFSET untuk mengambil hanya halaman yang diminta.
     const dataResult = await db.query(`
         SELECT
             c.id,
@@ -82,6 +82,7 @@ async function getAllCommodities(
         offset
     ]);
 
+    // totalPages dibulatkan ke atas karena halaman terakhir boleh berisi barang lebih sedikit.
     const totalItems = countResult.rows[0].total;
     const totalPages = Math.ceil(totalItems / limit);
 
@@ -92,6 +93,7 @@ async function getAllCommodities(
             limit,
             totalItems,
             totalPages,
+            // Nilai ini dipakai frontend untuk menampilkan atau menyembunyikan tombol.
             hasNextPage: page < totalPages,
             hasPreviousPage: page > 1
         }
